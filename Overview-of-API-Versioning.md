@@ -2,7 +2,7 @@
 We need a clear way for managing changes in our APIs. Even if we make changes to the API models, customers are not impacted. Versioning is a very popular way of managing changes and maintaining strict contract on the data models go between two applications.
 
 ## Requirements
-### External Developers (Customers)
+### External Developers
 1. Very intuitive to understand when api moves from one version to another - whether it is a breaking change or not
 1. I clearly know how old my client version from latest service version
 1. There is no special learning curve for me, as it follows well established industry standards
