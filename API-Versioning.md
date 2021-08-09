@@ -11,8 +11,8 @@ We need a clear way for managing changes in our APIs. Even if we make changes to
 1. The contract is strict & I get error if I use wrong version with wrong request data
 1. I have a way to pin my API requests to a specific version for my team
 1. I have a way to test/override my specific API request to a new version for testing
-1. I can find details of changes made in a specific version in FormFly documentation site or history of changes
-### FormFly Team
+1. I can find details of changes made in a specific version in API documentation site or history of changes
+### API Provider Team
 1. I can easily make changes in code without worrying I am impacting my Customers (Developers)
 1. I have a pattern to write tests for a specific version
 1. The version management is so simple to follow and use. I have clear way for writing validations and data management
@@ -20,10 +20,10 @@ We need a clear way for managing changes in our APIs. Even if we make changes to
 1. As Care team, I have a way to track API version attached to a given request/response combo
 
 ## Design
-1. `info.version` in open api schema for formfly will define the HTTP header version customers need to use
+1. `info.version` in open api schema API Provider will define the HTTP header version customers need to use
 1. When a Developer team gets created, latest API version will be pinned to their team. Customers can modify this version when they upgrade. 
-1. A HTTP Header - `formfly_version` defines the API version client wants to use. In case this header is not found in the request, the pinned version on the team will be used
-1. A new response header - `formfly_version` will describe the version server understood for API version
+1. A HTTP Header - `api_version` defines the API version client wants to use. In case this header is not found in the request, the pinned version on the team will be used
+1. A new response header - `api_version` will describe the version server understood for API version
 1. Versioning is applied to API models & their validation. 
 1. Versioning is not used for Business logic
 1. Versioning in DB - For now, we'll keep Data in DB isolated from customer contracts. It can get messy as we grow. Rationale is we do not persist HTTP headers with data. In case we need version in DB entity, we need to have version in the model body (instead of HTTP header)
@@ -49,7 +49,3 @@ Eg. `2.0.1-2018.01.10` is better than `2.0.1`, to stress me to upgrade to say la
 ## Open Questions
 1. Versions & Corrections - If a form was filed with version v1, then correction has to be done with v1 or could we support v2?. 
 1. Versions between entities - Could we accept a `form` in v2 with `contact`created on `v1`?
-
-## References
-1. Earlier [discussions](https://docs.google.com/document/d/1fXBJCZXDBBakUmKCyqn7OG6BmNfkSefjnmSME5Wi0JI/edit#heading=h.tlg2vacbwynt) on Versioning. Thanks to [Varsha Venkatesh](https://github.intuit.com/vvenkatesh1)
-1. [Proof of concept](https://github.intuit.com/aavanathan/versioning)
